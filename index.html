@@ -1,657 +1,470 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>BoltBazar – Prices So Low It Hurts 🔥</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --bg: #fff9f0;
-      --surface: #fff3e0;
-      --card: #ffffff;
-      --border: #ffe0b2;
-      --orange: #ff6b00;
-      --orange2: #ff9500;
-      --red: #e53935;
-      --blue: #1565c0;
-      --green: #2e7d32;
-      --text: #1a1209;
-      --muted: #7a6040;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoltBazar — Prices So Low It Hurts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E8180C;
+  --black: #0A0A0A;
+  --white: #FFFFFF;
+  --gray-50: #F9F9F9;
+  --gray-100: #F0F0F0;
+  --gray-200: #E0E0E0;
+  --gray-500: #888;
+  --gray-700: #444;
+  --radius: 4px;
+  --transition: 0.2s ease;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--black); }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Nunito', sans-serif;
-      font-weight: 600;
-      min-height: 100vh;
-    }
+/* TICKER */
+.ticker { background: var(--black); color: var(--white); padding: 9px 0; overflow: hidden; font-size: 12px; letter-spacing: 0.08em; font-weight: 500; }
+.ticker-inner { display: flex; gap: 60px; animation: ticker 30s linear infinite; white-space: nowrap; }
+.ticker-inner span::before { content: '⚡ '; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    /* TICKER */
-    .ticker {
-      background: var(--orange);
-      color: #fff;
-      font-weight: 800;
-      font-size: .78rem;
-      padding: .4rem 0;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-    .ticker-inner {
-      display: inline-block;
-      animation: ticker 25s linear infinite;
-    }
-    .ticker-inner span { margin: 0 3rem; }
-    @keyframes ticker {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+/* HEADER */
+header { position: sticky; top: 0; z-index: 100; background: var(--white); border-bottom: 1.5px solid var(--black); }
+.header-inner { max-width: 1400px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; gap: 40px; }
+.logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; text-decoration: none; color: var(--black); display: flex; align-items: center; gap: 6px; }
+.logo span { color: var(--red); }
+nav { display: flex; gap: 6px; flex: 1; }
+nav a { font-size: 13px; font-weight: 500; color: var(--gray-700); text-decoration: none; padding: 6px 12px; border-radius: var(--radius); transition: var(--transition); letter-spacing: 0.01em; }
+nav a:hover, nav a.active { background: var(--black); color: var(--white); }
+.header-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.search-wrap { position: relative; }
+.search-wrap input { border: 1.5px solid var(--gray-200); border-radius: var(--radius); padding: 8px 16px 8px 36px; font-size: 13px; font-family: inherit; width: 220px; outline: none; transition: var(--transition); background: var(--gray-50); }
+.search-wrap input:focus { border-color: var(--black); background: var(--white); }
+.search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); opacity: 0.4; }
+.cart-btn { display: flex; align-items: center; gap: 8px; background: var(--black); color: var(--white); border: none; padding: 9px 18px; border-radius: var(--radius); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: var(--transition); }
+.cart-btn:hover { background: var(--red); }
+.cart-count { background: var(--red); color: var(--white); border-radius: 50%; width: 20px; height: 20px; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+.cart-btn:hover .cart-count { background: rgba(255,255,255,0.25); }
 
-    /* NAV */
-    nav {
-      background: var(--orange);
-      padding: 0 2rem;
-      display: flex;
-      align-items: stretch;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 0 var(--orange2);
-    }
-    .logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.2rem;
-      color: #fff;
-      letter-spacing: 1px;
-      padding: .5rem 0;
-      line-height: 1;
-    }
-    .logo span {
-      color: var(--bg);
-      text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
-    }
-    .logo em {
-      font-style: normal;
-      background: #fff;
-      color: var(--orange);
-      padding: 0 .4rem;
-      margin-left: .2rem;
-      font-size: 1.5rem;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: .2rem;
-    }
-    .nav-links a {
-      color: rgba(255,255,255,0.85);
-      text-decoration: none;
-      font-size: .8rem;
-      font-weight: 700;
-      padding: .5rem .9rem;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      transition: background .15s;
-    }
-    .nav-links a:hover { background: rgba(0,0,0,0.12); color: #fff; }
-    .cart-btn {
-      background: #fff;
-      border: none;
-      color: var(--orange);
-      padding: .5rem 1.2rem;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 900;
-      font-size: .85rem;
-      cursor: pointer;
-      margin: .5rem 0 .5rem .5rem;
-      transition: transform .15s;
-    }
-    .cart-btn:hover { transform: scale(1.04); }
+/* HERO */
+.hero { border-bottom: 1.5px solid var(--black); padding: 72px 32px; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; }
+.hero-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--red); color: var(--white); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border-radius: 2px; margin-bottom: 20px; }
+.hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(42px, 6vw, 80px); font-weight: 800; line-height: 1.0; letter-spacing: -0.03em; }
+.hero h1 em { font-style: normal; color: var(--red); }
+.hero-sub { margin-top: 16px; font-size: 16px; color: var(--gray-500); max-width: 480px; line-height: 1.6; }
+.hero-stats { display: flex; gap: 40px; border-left: 1.5px solid var(--gray-200); padding-left: 40px; }
+.stat { text-align: center; }
+.stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; }
+.stat-label { font-size: 11px; color: var(--gray-500); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
 
-    /* HERO */
-    .hero {
-      background: linear-gradient(135deg, var(--orange) 0%, var(--orange2) 60%, #ffb700 100%);
-      padding: 3rem 2.5rem;
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '💥';
-      position: absolute;
-      right: 5%;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 12rem;
-      opacity: .12;
-    }
-    .hero-text { max-width: 560px; }
-    .hero-sticker {
-      display: inline-block;
-      background: var(--red);
-      color: #fff;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1rem;
-      letter-spacing: 2px;
-      padding: .25rem .8rem;
-      transform: rotate(-2deg);
-      margin-bottom: 1rem;
-    }
-    .hero h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      color: #fff;
-      line-height: 1;
-      letter-spacing: 1px;
-      margin-bottom: .5rem;
-      text-shadow: 3px 3px 0 rgba(0,0,0,0.15);
-    }
-    .hero h1 span {
-      background: #fff;
-      color: var(--orange);
-      padding: 0 .3rem;
-    }
-    .hero p { color: rgba(255,255,255,0.88); font-size: .95rem; margin-bottom: 1.5rem; }
-    .hero-search {
-      display: flex;
-      max-width: 420px;
-      border: 3px solid #fff;
-      border-radius: 0;
-      overflow: hidden;
-      box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
-    }
-    .hero-search input {
-      flex: 1;
-      background: #fff;
-      border: none;
-      outline: none;
-      padding: .7rem 1rem;
-      color: var(--text);
-      font-family: 'Nunito', sans-serif;
-      font-weight: 700;
-      font-size: .9rem;
-    }
-    .hero-search button {
-      background: var(--red);
-      border: none;
-      color: #fff;
-      padding: .7rem 1.3rem;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.1rem;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: background .15s;
-    }
-    .hero-search button:hover { background: #c62828; }
+/* MAIN */
+main { max-width: 1400px; margin: 0 auto; padding: 40px 32px 80px; }
 
-    /* CATEGORY PILLS */
-    .cats {
-      background: var(--surface);
-      border-bottom: 2px solid var(--border);
-      padding: .75rem 2rem;
-      display: flex;
-      gap: .5rem;
-      overflow-x: auto;
-    }
-    .cat-pill {
-      background: #fff;
-      border: 2px solid var(--border);
-      color: var(--text);
-      padding: .35rem 1rem;
-      font-size: .78rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all .15s;
-      text-transform: uppercase;
-    }
-    .cat-pill:hover, .cat-pill.active {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: #fff;
-    }
+/* FILTER BAR */
+.filter-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+.filter-btn { border: 1.5px solid var(--gray-200); background: var(--white); color: var(--gray-700); padding: 7px 16px; border-radius: 999px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; transition: var(--transition); }
+.filter-btn:hover { border-color: var(--black); color: var(--black); }
+.filter-btn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+.filter-btn .count { font-size: 11px; opacity: 0.6; margin-left: 4px; }
+.sort-wrap { margin-left: auto; }
+.sort-wrap select { border: 1.5px solid var(--gray-200); background: var(--white); padding: 7px 32px 7px 12px; border-radius: var(--radius); font-size: 13px; font-family: inherit; cursor: pointer; outline: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23666' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
 
-    /* SECTION */
-    .section { max-width: 1280px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; }
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.2rem;
-    }
-    .section-header h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2rem;
-      letter-spacing: 1px;
-      color: var(--text);
-    }
-    .section-header h2 span { color: var(--orange); }
-    .section-header small { color: var(--muted); font-size: .8rem; font-weight: 700; }
+/* RESULTS INFO */
+.results-info { font-size: 13px; color: var(--gray-500); margin-bottom: 24px; }
+.results-info strong { color: var(--black); }
 
-    /* GRID */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: .75rem;
-    }
+/* PRODUCT GRID */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5px; background: var(--gray-200); border: 1.5px solid var(--gray-200); }
+.product-card { background: var(--white); padding: 24px; position: relative; transition: var(--transition); cursor: pointer; }
+.product-card:hover { z-index: 2; box-shadow: 0 8px 40px rgba(0,0,0,0.12); transform: translateY(-2px); }
+.card-badges { display: flex; gap: 6px; margin-bottom: 16px; min-height: 22px; }
+.badge { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.badge-sale { background: var(--red); color: var(--white); }
+.badge-new { background: var(--black); color: var(--white); }
+.badge-hot { background: #FF8C00; color: var(--white); }
+.card-emoji { font-size: 40px; margin-bottom: 16px; display: block; line-height: 1; }
+.card-category { font-size: 11px; color: var(--gray-500); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.card-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; letter-spacing: -0.01em; }
+.card-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; }
+.stars { color: #F5A623; font-size: 12px; letter-spacing: 1px; }
+.review-count { font-size: 11px; color: var(--gray-500); }
+.card-pricing { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.price-current { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; }
+.price-original { font-size: 13px; color: var(--gray-500); text-decoration: line-through; }
+.price-discount { font-size: 12px; font-weight: 700; color: var(--red); }
+.add-btn { width: 100%; border: 1.5px solid var(--black); background: var(--white); color: var(--black); padding: 10px; font-size: 13px; font-weight: 600; font-family: inherit; border-radius: var(--radius); cursor: pointer; transition: var(--transition); letter-spacing: 0.02em; }
+.add-btn:hover { background: var(--black); color: var(--white); }
+.add-btn.added { background: var(--red); color: var(--white); border-color: var(--red); }
 
-    /* CARD */
-    .product-card {
-      background: var(--card);
-      border: 2px solid var(--border);
-      position: relative;
-      overflow: hidden;
-      transition: transform .15s, box-shadow .15s, border-color .15s;
-    }
-    .product-card:hover {
-      transform: translateY(-3px) rotate(-.3deg);
-      box-shadow: 4px 6px 0 var(--orange2);
-      border-color: var(--orange);
-    }
-    .product-img {
-      width: 100%;
-      height: 140px;
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      border-bottom: 2px solid var(--border);
-    }
-    .badge {
-      position: absolute;
-      top: .6rem;
-      left: -.3rem;
-      background: var(--red);
-      color: #fff;
-      font-size: .68rem;
-      font-weight: 900;
-      padding: .2rem .6rem .2rem .9rem;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, .4rem 50%);
-    }
-    .badge.new { background: var(--green); }
+/* CART PANEL */
+.cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 200; opacity: 0; pointer-events: none; transition: 0.3s; }
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+.cart-panel { position: fixed; right: 0; top: 0; bottom: 0; width: 400px; background: var(--white); border-left: 1.5px solid var(--black); z-index: 201; transform: translateX(100%); transition: 0.3s cubic-bezier(.4,0,.2,1); display: flex; flex-direction: column; }
+.cart-panel.open { transform: translateX(0); }
+.cart-header { padding: 24px; border-bottom: 1.5px solid var(--gray-100); display: flex; align-items: center; justify-content: space-between; }
+.cart-header h2 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; }
+.cart-close { border: none; background: var(--gray-100); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+.cart-close:hover { background: var(--black); color: var(--white); }
+.cart-items { flex: 1; overflow-y: auto; padding: 16px; }
+.cart-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--gray-500); gap: 12px; }
+.cart-empty-icon { font-size: 48px; }
+.cart-item { display: flex; gap: 12px; padding: 12px; border: 1px solid var(--gray-100); border-radius: var(--radius); margin-bottom: 8px; }
+.cart-item-emoji { font-size: 28px; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.cart-item-price { font-size: 14px; font-weight: 700; color: var(--red); }
+.cart-item-remove { border: none; background: none; cursor: pointer; color: var(--gray-500); font-size: 18px; align-self: flex-start; transition: var(--transition); }
+.cart-item-remove:hover { color: var(--red); }
+.cart-footer { padding: 20px; border-top: 1.5px solid var(--gray-100); }
+.cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.cart-total-label { font-size: 14px; color: var(--gray-500); }
+.cart-total-price { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; }
+.checkout-btn { width: 100%; background: var(--black); color: var(--white); border: none; padding: 14px; font-size: 14px; font-weight: 700; font-family: inherit; border-radius: var(--radius); cursor: pointer; transition: var(--transition); letter-spacing: 0.04em; text-transform: uppercase; }
+.checkout-btn:hover { background: var(--red); }
 
-    .product-body { padding: .75rem .85rem .9rem; }
-    .product-category {
-      font-size: .65rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--orange);
-      margin-bottom: .2rem;
-    }
-    .product-title {
-      font-size: .88rem;
-      font-weight: 800;
-      line-height: 1.3;
-      color: var(--text);
-      margin-bottom: .45rem;
-    }
-    .rating { font-size: .72rem; color: var(--orange2); font-weight: 700; margin-bottom: .5rem; }
-    .rating span { color: var(--muted); }
-    .price-row { display: flex; align-items: baseline; gap: .4rem; margin-bottom: .7rem; flex-wrap: wrap; }
-    .price {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.7rem;
-      color: var(--red);
-      line-height: 1;
-      letter-spacing: .5px;
-    }
-    .price-original {
-      font-size: .78rem;
-      color: var(--muted);
-      text-decoration: line-through;
-      font-weight: 700;
-    }
-    .discount {
-      background: var(--orange);
-      color: #fff;
-      font-size: .65rem;
-      font-weight: 900;
-      padding: .1rem .35rem;
-    }
-    .add-btn {
-      width: 100%;
-      background: var(--orange);
-      border: none;
-      color: #fff;
-      padding: .6rem;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 900;
-      font-size: .85rem;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      cursor: pointer;
-      transition: background .15s, transform .1s;
-    }
-    .add-btn:hover { background: var(--red); transform: scale(1.02); }
+/* FOOTER */
+footer { border-top: 1.5px solid var(--black); padding: 32px; max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--gray-500); letter-spacing: 0.04em; }
+footer strong { color: var(--black); font-family: 'Syne', sans-serif; }
 
-    footer {
-      background: var(--text);
-      color: rgba(255,255,255,0.5);
-      padding: 1.5rem 2rem;
-      text-align: center;
-      font-size: .78rem;
-      font-weight: 700;
-    }
-    footer strong { color: var(--orange); font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 1px; }
-  </style>
+/* NO RESULTS */
+.no-results { text-align: center; padding: 80px 20px; color: var(--gray-500); }
+.no-results h3 { font-family: 'Syne', sans-serif; font-size: 24px; color: var(--black); margin-bottom: 8px; }
+
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-stats { display: none; }
+  .header-inner { padding: 0 16px; gap: 16px; }
+  .search-wrap { display: none; }
+  main { padding: 24px 16px; }
+  .cart-panel { width: 100%; }
+}
+</style>
 </head>
 <body>
 
 <div class="ticker">
   <div class="ticker-inner">
-    <span>🔥 FLASH SALE LIVE NOW</span>
-    <span>⚡ FREE SHIPPING OVER $99</span>
-    <span>💥 UP TO 30% OFF TODAY ONLY</span>
-    <span>🎯 PRICE MATCH GUARANTEE</span>
-    <span>🔥 FLASH SALE LIVE NOW</span>
-    <span>⚡ FREE SHIPPING OVER $99</span>
-    <span>💥 UP TO 30% OFF TODAY ONLY</span>
-    <span>🎯 PRICE MATCH GUARANTEE</span>
+    <span>FLASH SALE LIVE NOW</span><span>FREE SHIPPING OVER $99</span><span>UP TO 35% OFF TODAY</span><span>PRICE MATCH GUARANTEE</span><span>100+ DEALS DAILY</span><span>SAME-DAY DISPATCH</span><span>FLASH SALE LIVE NOW</span><span>FREE SHIPPING OVER $99</span><span>UP TO 35% OFF TODAY</span><span>PRICE MATCH GUARANTEE</span><span>100+ DEALS DAILY</span><span>SAME-DAY DISPATCH</span>
   </div>
 </div>
 
-<nav>
-  <div class="logo">BOLT<span>BAZAR</span><em>⚡</em></div>
-  <div class="nav-links">
-    <a href="#">Laptops</a>
-    <a href="#">Phones</a>
-    <a href="#">Audio</a>
-    <a href="#">Tablets</a>
-    <a href="#">Monitors</a>
-  </div>
-  <button class="cart-btn">🛒 CART (0)</button>
-</nav>
-
-<section class="hero">
-  <div class="hero-text">
-    <div class="hero-sticker">🔥 HOT DEALS · LIMITED TIME</div>
-    <h1>CRAZY LOW<br/><span>PRICES</span> DAILY</h1>
-    <p>No gimmicks. No fluff. Just the lowest prices on the tech you actually want.</p>
-    <div class="hero-search">
-      <input type="text" placeholder="Search 10,000+ products…"/>
-      <button>FIND IT</button>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">BOLT<span>BAZAR</span> ⚡</a>
+    <nav id="mainNav">
+      <a href="#" class="active" onclick="filterCat('all',this)">All</a>
+      <a href="#" onclick="filterCat('Laptop',this)">Laptops</a>
+      <a href="#" onclick="filterCat('Smartphone',this)">Phones</a>
+      <a href="#" onclick="filterCat('Headphones',this)">Audio</a>
+      <a href="#" onclick="filterCat('Tablet',this)">Tablets</a>
+      <a href="#" onclick="filterCat('Monitor',this)">Monitors</a>
+      <a href="#" onclick="filterCat('Gaming',this)">Gaming</a>
+      <a href="#" onclick="filterCat('Accessory',this)">Accessories</a>
+      <a href="#" onclick="filterCat('Wearable',this)">Wearables</a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-wrap">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="5" stroke="#000" stroke-width="1.5"/><path d="M10 10l3 3" stroke="#000" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input type="text" placeholder="Search products…" oninput="searchProducts(this.value)">
+      </div>
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 CART <span class="cart-count" id="cartCount">0</span>
+      </button>
     </div>
   </div>
-</section>
+</header>
 
-<div class="cats">
-  <div class="cat-pill active">All</div>
-  <div class="cat-pill">💻 Laptops</div>
-  <div class="cat-pill">📱 Phones</div>
-  <div class="cat-pill">🎧 Headphones</div>
-  <div class="cat-pill">📟 Tablets</div>
-  <div class="cat-pill">🖥️ Monitors</div>
-  <div class="cat-pill">🖱️ Accessories</div>
+<div class="hero">
+  <div>
+    <div class="hero-tag">🔥 Daily Deals</div>
+    <h1>CRAZY LOW<br>PRICES <em>DAILY</em></h1>
+    <p class="hero-sub">No gimmicks. No fluff. Just the lowest prices on the tech you actually want.</p>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Products</div></div>
+    <div class="stat"><div class="stat-num">35%</div><div class="stat-label">Max Off</div></div>
+    <div class="stat"><div class="stat-num">24h</div><div class="stat-label">Flash Deals</div></div>
+  </div>
 </div>
 
-<main class="section">
-  <div class="section-header">
-    <h2>TODAY'S <span>HOT DEALS</span></h2>
-    <small>16 items · Updated hourly</small>
+<main>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterBadge('all',this)">All Deals</button>
+    <button class="filter-btn" onclick="filterBadge('sale',this)">🔥 Sale</button>
+    <button class="filter-btn" onclick="filterBadge('new',this)">✨ New</button>
+    <button class="filter-btn" onclick="filterBadge('hot',this)">🌶 Hot</button>
+    <div class="sort-wrap">
+      <select onchange="sortProducts(this.value)">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="discount">Biggest Discount</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
   </div>
-  <div class="product-grid" id="products">
-
-    <article class="product-card" data-id="1">
-      <div class="product-img">💻</div>
-      <span class="badge">SALE</span>
-      <div class="product-body">
-        <div class="product-category">Laptop</div>
-        <div class="product-title">Apple MacBook Air M2 13-inch</div>
-        <div class="rating">★★★★★ <span>(1,204)</span></div>
-        <div class="price-row">
-          <span class="price">$949.00</span>
-          <span class="price-original">$1,099.00</span>
-          <span class="discount">-14%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="2">
-      <div class="product-img">💻</div>
-      <div class="product-body">
-        <div class="product-category">Laptop</div>
-        <div class="product-title">Dell XPS 15 OLED – Intel Core i9</div>
-        <div class="rating">★★★★☆ <span>(876)</span></div>
-        <div class="price-row">
-          <span class="price">$1,529.00</span>
-          <span class="price-original">$1,799.00</span>
-          <span class="discount">-15%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="3">
-      <div class="product-img">💻</div>
-      <span class="badge new">NEW</span>
-      <div class="product-body">
-        <div class="product-category">Laptop</div>
-        <div class="product-title">Lenovo ThinkPad X1 Carbon Gen 12</div>
-        <div class="rating">★★★★★ <span>(532)</span></div>
-        <div class="price-row">
-          <span class="price">$1,199.00</span>
-          <span class="price-original">$1,449.00</span>
-          <span class="discount">-17%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="4">
-      <div class="product-img">💻</div>
-      <div class="product-body">
-        <div class="product-category">Laptop</div>
-        <div class="product-title">ASUS ROG Zephyrus G16 – RTX 4070</div>
-        <div class="rating">★★★★☆ <span>(319)</span></div>
-        <div class="price-row">
-          <span class="price">$1,349.00</span>
-          <span class="price-original">$1,699.00</span>
-          <span class="discount">-21%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="5">
-      <div class="product-img">📱</div>
-      <span class="badge">SALE</span>
-      <div class="product-body">
-        <div class="product-category">Smartphone</div>
-        <div class="product-title">Samsung Galaxy S25 Ultra 512GB</div>
-        <div class="rating">★★★★★ <span>(2,110)</span></div>
-        <div class="price-row">
-          <span class="price">$999.00</span>
-          <span class="price-original">$1,299.00</span>
-          <span class="discount">-23%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="6">
-      <div class="product-img">📱</div>
-      <span class="badge new">NEW</span>
-      <div class="product-body">
-        <div class="product-category">Smartphone</div>
-        <div class="product-title">Apple iPhone 16 Pro Max 256GB</div>
-        <div class="rating">★★★★★ <span>(3,401)</span></div>
-        <div class="price-row">
-          <span class="price">$1,099.00</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="7">
-      <div class="product-img">📱</div>
-      <div class="product-body">
-        <div class="product-category">Smartphone</div>
-        <div class="product-title">Google Pixel 9 Pro XL 128GB</div>
-        <div class="rating">★★★★☆ <span>(788)</span></div>
-        <div class="price-row">
-          <span class="price">$799.00</span>
-          <span class="price-original">$999.00</span>
-          <span class="discount">-20%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="8">
-      <div class="product-img">📱</div>
-      <div class="product-body">
-        <div class="product-category">Smartphone</div>
-        <div class="product-title">OnePlus 13 – Hasselblad Camera</div>
-        <div class="rating">★★★★☆ <span>(441)</span></div>
-        <div class="price-row">
-          <span class="price">$699.00</span>
-          <span class="price-original">$899.00</span>
-          <span class="discount">-22%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="9">
-      <div class="product-img">🎧</div>
-      <span class="badge">SALE</span>
-      <div class="product-body">
-        <div class="product-category">Headphones</div>
-        <div class="product-title">Sony WH-1000XM6 Wireless ANC</div>
-        <div class="rating">★★★★★ <span>(5,622)</span></div>
-        <div class="price-row">
-          <span class="price">$239.00</span>
-          <span class="price-original">$349.00</span>
-          <span class="discount">-32%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="10">
-      <div class="product-img">🎧</div>
-      <div class="product-body">
-        <div class="product-category">Headphones</div>
-        <div class="product-title">Apple AirPods Max USB-C</div>
-        <div class="rating">★★★★☆ <span>(1,890)</span></div>
-        <div class="price-row">
-          <span class="price">$399.00</span>
-          <span class="price-original">$549.00</span>
-          <span class="discount">-27%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="11">
-      <div class="product-img">🎧</div>
-      <span class="badge new">NEW</span>
-      <div class="product-body">
-        <div class="product-category">Headphones</div>
-        <div class="product-title">Bose QuietComfort Ultra Headphones</div>
-        <div class="rating">★★★★★ <span>(2,034)</span></div>
-        <div class="price-row">
-          <span class="price">$289.00</span>
-          <span class="price-original">$429.00</span>
-          <span class="discount">-33%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="12">
-      <div class="product-img">🎧</div>
-      <div class="product-body">
-        <div class="product-category">Headphones</div>
-        <div class="product-title">Jabra Evolve2 85 – MS Teams</div>
-        <div class="rating">★★★★☆ <span>(677)</span></div>
-        <div class="price-row">
-          <span class="price">$219.00</span>
-          <span class="price-original">$299.00</span>
-          <span class="discount">-27%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="13">
-      <div class="product-img">📟</div>
-      <span class="badge">SALE</span>
-      <div class="product-body">
-        <div class="product-category">Tablet</div>
-        <div class="product-title">Apple iPad Pro M4 11-inch 256GB</div>
-        <div class="rating">★★★★★ <span>(1,541)</span></div>
-        <div class="price-row">
-          <span class="price">$899.00</span>
-          <span class="price-original">$1,099.00</span>
-          <span class="discount">-18%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="14">
-      <div class="product-img">📟</div>
-      <div class="product-body">
-        <div class="product-category">Tablet</div>
-        <div class="product-title">Samsung Galaxy Tab S10+ 512GB</div>
-        <div class="rating">★★★★☆ <span>(903)</span></div>
-        <div class="price-row">
-          <span class="price">$799.00</span>
-          <span class="price-original">$999.00</span>
-          <span class="discount">-20%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="15">
-      <div class="product-img">🖥️</div>
-      <span class="badge new">NEW</span>
-      <div class="product-body">
-        <div class="product-category">Monitor</div>
-        <div class="product-title">LG UltraWide 34" OLED 240Hz</div>
-        <div class="rating">★★★★★ <span>(729)</span></div>
-        <div class="price-row">
-          <span class="price">$1,049.00</span>
-          <span class="price-original">$1,399.00</span>
-          <span class="discount">-25%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-id="16">
-      <div class="product-img">🖥️</div>
-      <div class="product-body">
-        <div class="product-category">Monitor</div>
-        <div class="product-title">Dell UltraSharp 27" 4K USB-C Hub</div>
-        <div class="rating">★★★★☆ <span>(1,102)</span></div>
-        <div class="price-row">
-          <span class="price">$499.00</span>
-          <span class="price-original">$699.00</span>
-          <span class="discount">-29%</span>
-        </div>
-        <button class="add-btn">🛒 Add to Cart</button>
-      </div>
-    </article>
-
+  <p class="results-info" id="resultsInfo"></p>
+  <div class="product-grid" id="productGrid"></div>
+  <div class="no-results" id="noResults" style="display:none">
+    <h3>No products found</h3>
+    <p>Try a different filter or search term.</p>
   </div>
 </main>
 
 <footer>
-  <strong>BOLTBAZAR ⚡</strong> &nbsp;|&nbsp; Mock store · Hackathon build · 2026 &nbsp;|&nbsp; Prices so low it hurts 🔥
+  <div><strong>BOLTBAZAR ⚡</strong> — Mock store · Hackathon build · 2026</div>
+  <div>Prices so low it hurts 🔥</div>
 </footer>
 
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>YOUR CART</h2>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Your cart is empty</p></div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cartTotal">$0.00</span>
+    </div>
+    <button class="checkout-btn" onclick="alert('Checkout — mock demo')">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<script>
+const PRODUCTS = [
+  // LAPTOPS
+  {id:1,cat:'Laptop',emoji:'💻',name:'Apple MacBook Air M2 13"',rating:4.9,reviews:1204,price:949,orig:1099,badge:'sale'},
+  {id:2,cat:'Laptop',emoji:'💻',name:'Apple MacBook Pro M3 14"',rating:4.9,reviews:876,price:1599,orig:1799,badge:'new'},
+  {id:3,cat:'Laptop',emoji:'💻',name:'Apple MacBook Pro M3 Max 16"',rating:5.0,reviews:532,price:2499,orig:2799,badge:'hot'},
+  {id:4,cat:'Laptop',emoji:'💻',name:'Dell XPS 15 OLED – Core i9',rating:4.7,reviews:319,price:1529,orig:1799,badge:'sale'},
+  {id:5,cat:'Laptop',emoji:'💻',name:'Dell XPS 13 Plus',rating:4.6,reviews:445,price:1199,orig:1399,badge:null},
+  {id:6,cat:'Laptop',emoji:'💻',name:'Lenovo ThinkPad X1 Carbon Gen 12',rating:4.8,reviews:788,price:1199,orig:1449,badge:'new'},
+  {id:7,cat:'Laptop',emoji:'💻',name:'Lenovo Legion Pro 7i – RTX 4070',rating:4.7,reviews:612,price:1799,orig:2199,badge:'hot'},
+  {id:8,cat:'Laptop',emoji:'💻',name:'ASUS ROG Zephyrus G16',rating:4.7,reviews:441,price:1349,orig:1699,badge:'sale'},
+  {id:9,cat:'Laptop',emoji:'💻',name:'ASUS ZenBook Pro 16X OLED',rating:4.6,reviews:380,price:1699,orig:1999,badge:null},
+  {id:10,cat:'Laptop',emoji:'💻',name:'HP Spectre x360 14"',rating:4.6,reviews:520,price:1299,orig:1499,badge:null},
+  {id:11,cat:'Laptop',emoji:'💻',name:'HP Omen 17 – RTX 4080',rating:4.5,reviews:290,price:1999,orig:2399,badge:'hot'},
+  {id:12,cat:'Laptop',emoji:'💻',name:'Razer Blade 15 – RTX 4070',rating:4.7,reviews:710,price:2199,orig:2599,badge:'sale'},
+  {id:13,cat:'Laptop',emoji:'💻',name:'MSI Titan GT77 – RTX 4090',rating:4.8,reviews:183,price:2999,orig:3499,badge:null},
+  {id:14,cat:'Laptop',emoji:'💻',name:'Acer Predator Helios 18',rating:4.6,reviews:265,price:1799,orig:2099,badge:'new'},
+  {id:15,cat:'Laptop',emoji:'💻',name:'Microsoft Surface Pro 11',rating:4.5,reviews:414,price:1299,orig:1599,badge:null},
+  {id:16,cat:'Laptop',emoji:'💻',name:'Samsung Galaxy Book4 Ultra',rating:4.6,reviews:337,price:1799,orig:2099,badge:'sale'},
+  // SMARTPHONES
+  {id:17,cat:'Smartphone',emoji:'📱',name:'Apple iPhone 16 Pro Max 256GB',rating:4.9,reviews:3401,price:1099,orig:null,badge:'new'},
+  {id:18,cat:'Smartphone',emoji:'📱',name:'Apple iPhone 16 Plus 128GB',rating:4.8,reviews:2109,price:899,orig:999,badge:'sale'},
+  {id:19,cat:'Smartphone',emoji:'📱',name:'Samsung Galaxy S25 Ultra 512GB',rating:4.9,reviews:2110,price:999,orig:1299,badge:'sale'},
+  {id:20,cat:'Smartphone',emoji:'📱',name:'Samsung Galaxy S25+ 256GB',rating:4.8,reviews:1654,price:799,orig:999,badge:null},
+  {id:21,cat:'Smartphone',emoji:'📱',name:'Google Pixel 9 Pro XL 128GB',rating:4.7,reviews:788,price:799,orig:999,badge:'sale'},
+  {id:22,cat:'Smartphone',emoji:'📱',name:'Google Pixel 9a',rating:4.6,reviews:940,price:499,orig:599,badge:'new'},
+  {id:23,cat:'Smartphone',emoji:'📱',name:'OnePlus 13 – Hasselblad Camera',rating:4.7,reviews:441,price:699,orig:899,badge:null},
+  {id:24,cat:'Smartphone',emoji:'📱',name:'OnePlus Open Fold',rating:4.5,reviews:317,price:1299,orig:1599,badge:null},
+  {id:25,cat:'Smartphone',emoji:'📱',name:'Xiaomi 15 Pro',rating:4.7,reviews:620,price:899,orig:1099,badge:'hot'},
+  {id:26,cat:'Smartphone',emoji:'📱',name:'Sony Xperia 1 VI',rating:4.6,reviews:409,price:1099,orig:1299,badge:null},
+  {id:27,cat:'Smartphone',emoji:'📱',name:'Motorola Edge 50 Ultra',rating:4.5,reviews:523,price:649,orig:799,badge:'sale'},
+  {id:28,cat:'Smartphone',emoji:'📱',name:'Nothing Phone (3)',rating:4.6,reviews:812,price:799,orig:899,badge:'new'},
+  {id:29,cat:'Smartphone',emoji:'📱',name:'Asus ROG Phone 9 Pro',rating:4.8,reviews:388,price:1199,orig:1399,badge:'hot'},
+  {id:30,cat:'Smartphone',emoji:'📱',name:'Samsung Galaxy Z Flip6',rating:4.6,reviews:752,price:999,orig:1099,badge:'sale'},
+  {id:31,cat:'Smartphone',emoji:'📱',name:'Samsung Galaxy Z Fold6',rating:4.7,reviews:501,price:1799,orig:1999,badge:null},
+  {id:32,cat:'Smartphone',emoji:'📱',name:'Vivo X200 Pro',rating:4.6,reviews:445,price:749,orig:899,badge:'new'},
+  // HEADPHONES
+  {id:33,cat:'Headphones',emoji:'🎧',name:'Sony WH-1000XM6 Wireless ANC',rating:4.9,reviews:5622,price:239,orig:349,badge:'sale'},
+  {id:34,cat:'Headphones',emoji:'🎧',name:'Apple AirPods Max USB-C',rating:4.7,reviews:1890,price:399,orig:549,badge:'sale'},
+  {id:35,cat:'Headphones',emoji:'🎧',name:'Bose QuietComfort Ultra',rating:4.8,reviews:2034,price:289,orig:429,badge:'new'},
+  {id:36,cat:'Headphones',emoji:'🎧',name:'Jabra Evolve2 85 – MS Teams',rating:4.6,reviews:677,price:219,orig:299,badge:null},
+  {id:37,cat:'Headphones',emoji:'🎧',name:'Sennheiser Momentum 4',rating:4.7,reviews:1120,price:279,orig:349,badge:null},
+  {id:38,cat:'Headphones',emoji:'🎧',name:'Bang & Olufsen Beoplay H95',rating:4.8,reviews:403,price:599,orig:699,badge:'hot'},
+  {id:39,cat:'Headphones',emoji:'🎵',name:'Sony WF-1000XM5 Earbuds',rating:4.8,reviews:3210,price:199,orig:279,badge:'sale'},
+  {id:40,cat:'Headphones',emoji:'🎵',name:'Apple AirPods Pro 3',rating:4.8,reviews:4502,price:249,orig:299,badge:'new'},
+  {id:41,cat:'Headphones',emoji:'🎵',name:'Samsung Galaxy Buds3 Pro',rating:4.6,reviews:1840,price:179,orig:249,badge:'sale'},
+  {id:42,cat:'Headphones',emoji:'🎵',name:'Anker Soundcore Liberty 4 Pro',rating:4.5,reviews:2890,price:89,orig:129,badge:'hot'},
+  {id:43,cat:'Headphones',emoji:'🎵',name:'JBL Tour Pro 3',rating:4.6,reviews:1102,price:149,orig:199,badge:null},
+  {id:44,cat:'Headphones',emoji:'🎵',name:'Jabra Elite 10 Gen 2',rating:4.7,reviews:932,price:199,orig:249,badge:'new'},
+  {id:45,cat:'Headphones',emoji:'🎧',name:'Marshall Monitor III ANC',rating:4.6,reviews:561,price:329,orig:399,badge:null},
+  {id:46,cat:'Headphones',emoji:'🎧',name:'Denon AH-D9200',rating:4.8,reviews:218,price:899,orig:999,badge:'hot'},
+  // TABLETS
+  {id:47,cat:'Tablet',emoji:'📟',name:'Apple iPad Pro M4 11" 256GB',rating:4.9,reviews:1541,price:899,orig:1099,badge:'sale'},
+  {id:48,cat:'Tablet',emoji:'📟',name:'Apple iPad Pro M4 13" 1TB',rating:4.9,reviews:704,price:1599,orig:1899,badge:'new'},
+  {id:49,cat:'Tablet',emoji:'📟',name:'Apple iPad Air M2 11"',rating:4.8,reviews:2103,price:599,orig:699,badge:'sale'},
+  {id:50,cat:'Tablet',emoji:'📟',name:'Apple iPad mini 7',rating:4.7,reviews:1628,price:499,orig:599,badge:null},
+  {id:51,cat:'Tablet',emoji:'📟',name:'Samsung Galaxy Tab S10+ 512GB',rating:4.7,reviews:903,price:799,orig:999,badge:'sale'},
+  {id:52,cat:'Tablet',emoji:'📟',name:'Samsung Galaxy Tab S10 FE',rating:4.5,reviews:680,price:449,orig:549,badge:'new'},
+  {id:53,cat:'Tablet',emoji:'📟',name:'Microsoft Surface Pro 11',rating:4.6,reviews:540,price:1099,orig:1299,badge:null},
+  {id:54,cat:'Tablet',emoji:'📟',name:'Lenovo Tab Extreme',rating:4.5,reviews:385,price:599,orig:699,badge:null},
+  {id:55,cat:'Tablet',emoji:'📟',name:'Amazon Fire Max 11',rating:4.3,reviews:4201,price:179,orig:229,badge:'hot'},
+  {id:56,cat:'Tablet',emoji:'📟',name:'Huawei MatePad Pro 13.2"',rating:4.6,reviews:501,price:699,orig:849,badge:'sale'},
+  // MONITORS
+  {id:57,cat:'Monitor',emoji:'🖥️',name:'LG UltraWide 34" OLED 240Hz',rating:4.9,reviews:729,price:1049,orig:1399,badge:'new'},
+  {id:58,cat:'Monitor',emoji:'🖥️',name:'Dell UltraSharp 27" 4K USB-C',rating:4.7,reviews:1102,price:499,orig:699,badge:'sale'},
+  {id:59,cat:'Monitor',emoji:'🖥️',name:'Samsung Odyssey OLED G9 49"',rating:4.8,reviews:412,price:1299,orig:1799,badge:'hot'},
+  {id:60,cat:'Monitor',emoji:'🖥️',name:'ASUS ProArt Display 27" OLED',rating:4.8,reviews:620,price:799,orig:999,badge:'new'},
+  {id:61,cat:'Monitor',emoji:'🖥️',name:'LG 27GR95QE-B OLED 240Hz',rating:4.7,reviews:880,price:599,orig:799,badge:'sale'},
+  {id:62,cat:'Monitor',emoji:'🖥️',name:'BenQ PD3220U 32" 4K',rating:4.7,reviews:743,price:699,orig:899,badge:null},
+  {id:63,cat:'Monitor',emoji:'🖥️',name:'Sony INZONE M9 II 4K 144Hz',rating:4.8,reviews:334,price:799,orig:999,badge:'hot'},
+  {id:64,cat:'Monitor',emoji:'🖥️',name:'Alienware AW3225QF OLED',rating:4.9,reviews:287,price:1199,orig:1499,badge:'new'},
+  {id:65,cat:'Monitor',emoji:'🖥️',name:'Gigabyte M32U 32" 4K 144Hz',rating:4.6,reviews:968,price:449,orig:599,badge:'sale'},
+  {id:66,cat:'Monitor',emoji:'🖥️',name:'ViewSonic ColorPro VP3268a-4K',rating:4.6,reviews:403,price:549,orig:699,badge:null},
+  // GAMING
+  {id:67,cat:'Gaming',emoji:'🎮',name:'PlayStation 5 Pro',rating:4.8,reviews:5210,price:699,orig:799,badge:'hot'},
+  {id:68,cat:'Gaming',emoji:'🎮',name:'Xbox Series X',rating:4.7,reviews:3890,price:499,orig:549,badge:'sale'},
+  {id:69,cat:'Gaming',emoji:'🎮',name:'Nintendo Switch OLED',rating:4.8,reviews:7120,price:349,orig:399,badge:null},
+  {id:70,cat:'Gaming',emoji:'🎮',name:'Steam Deck OLED 1TB',rating:4.8,reviews:2904,price:649,orig:799,badge:'hot'},
+  {id:71,cat:'Gaming',emoji:'🥽',name:'Valve Index VR Kit',rating:4.7,reviews:1203,price:999,orig:1199,badge:null},
+  {id:72,cat:'Gaming',emoji:'🥽',name:'Meta Quest 3 512GB',rating:4.7,reviews:3401,price:649,orig:799,badge:'sale'},
+  {id:73,cat:'Gaming',emoji:'🎮',name:'Xbox Elite Controller Series 2',rating:4.7,reviews:4502,price:179,orig:199,badge:null},
+  {id:74,cat:'Gaming',emoji:'🎮',name:'DualSense Edge Controller',rating:4.6,reviews:3812,price:199,orig:229,badge:'new'},
+  {id:75,cat:'Gaming',emoji:'🥽',name:'PlayStation VR2',rating:4.5,reviews:1678,price:549,orig:699,badge:'sale'},
+  {id:76,cat:'Gaming',emoji:'🖥️',name:'Nvidia GeForce RTX 4090 24GB',rating:4.9,reviews:1023,price:1599,orig:1999,badge:'hot'},
+  // ACCESSORIES
+  {id:77,cat:'Accessory',emoji:'⌨️',name:'Logitech MX Keys S',rating:4.7,reviews:3201,price:109,orig:129,badge:null},
+  {id:78,cat:'Accessory',emoji:'🖱️',name:'Logitech MX Master 3S',rating:4.8,reviews:5401,price:99,orig:119,badge:'sale'},
+  {id:79,cat:'Accessory',emoji:'🖱️',name:'Apple Magic Trackpad',rating:4.6,reviews:2810,price:129,orig:149,badge:null},
+  {id:80,cat:'Accessory',emoji:'⌨️',name:'Keychron Q1 Pro QMK',rating:4.8,reviews:1920,price:179,orig:199,badge:'new'},
+  {id:81,cat:'Accessory',emoji:'🖱️',name:'Razer DeathAdder V3 Pro',rating:4.7,reviews:2340,price:129,orig:169,badge:'sale'},
+  {id:82,cat:'Accessory',emoji:'🎧',name:'SteelSeries Arctis Nova Pro',rating:4.7,reviews:1504,price:249,orig:329,badge:'hot'},
+  {id:83,cat:'Accessory',emoji:'🎛️',name:'Elgato Stream Deck MK.2',rating:4.8,reviews:4201,price:149,orig:199,badge:'sale'},
+  {id:84,cat:'Accessory',emoji:'🔌',name:'Anker 140W GaN Charger',rating:4.7,reviews:6102,price:59,orig:79,badge:'hot'},
+  {id:85,cat:'Accessory',emoji:'📶',name:'Belkin MagSafe 3-in-1 Stand',rating:4.6,reviews:1830,price:149,orig:179,badge:null},
+  {id:86,cat:'Accessory',emoji:'💾',name:'Samsung 990 Pro 2TB SSD',rating:4.8,reviews:3201,price:169,orig:219,badge:'sale'},
+  {id:87,cat:'Accessory',emoji:'💾',name:'WD Black SN850X 2TB NVMe',rating:4.8,reviews:2890,price:159,orig:199,badge:'new'},
+  {id:88,cat:'Accessory',emoji:'⌨️',name:'Corsair K100 RGB Keyboard',rating:4.7,reviews:2104,price:229,orig:279,badge:null},
+  {id:89,cat:'Accessory',emoji:'🖱️',name:'Razer Basilisk V3 Pro',rating:4.7,reviews:1780,price:159,orig:199,badge:'sale'},
+  {id:90,cat:'Accessory',emoji:'🎮',name:'8BitDo Ultimate 2C Controller',rating:4.7,reviews:3401,price:49,orig:59,badge:'hot'},
+  // WEARABLES
+  {id:91,cat:'Wearable',emoji:'⌚',name:'Apple Watch Ultra 2',rating:4.9,reviews:2103,price:799,orig:899,badge:null},
+  {id:92,cat:'Wearable',emoji:'⌚',name:'Apple Watch Series 10 45mm',rating:4.8,reviews:5401,price:399,orig:449,badge:'sale'},
+  {id:93,cat:'Wearable',emoji:'⌚',name:'Samsung Galaxy Watch7 Ultra',rating:4.7,reviews:1204,price:649,orig:799,badge:'new'},
+  {id:94,cat:'Wearable',emoji:'⌚',name:'Samsung Galaxy Watch7 44mm',rating:4.6,reviews:2810,price:279,orig:349,badge:'sale'},
+  {id:95,cat:'Wearable',emoji:'⌚',name:'Garmin Fenix 8 Solar',rating:4.8,reviews:903,price:999,orig:1199,badge:'hot'},
+  {id:96,cat:'Wearable',emoji:'⌚',name:'Google Pixel Watch 3 XL',rating:4.6,reviews:1502,price:399,orig:499,badge:'new'},
+  {id:97,cat:'Wearable',emoji:'⌚',name:'Fitbit Sense 3',rating:4.4,reviews:3201,price:249,orig:329,badge:'sale'},
+  {id:98,cat:'Wearable',emoji:'⌚',name:'Amazfit Balance',rating:4.5,reviews:2104,price:199,orig:249,badge:null},
+  {id:99,cat:'Wearable',emoji:'⌚',name:'Withings ScanWatch 2',rating:4.6,reviews:810,price:329,orig:399,badge:null},
+  {id:100,cat:'Wearable',emoji:'⌚',name:'WHOOP 5.0 Fitness Tracker',rating:4.6,reviews:4201,price:239,orig:299,badge:'new'},
+];
+
+let currentFilter = 'all';
+let currentBadge = 'all';
+let currentSearch = '';
+let currentSort = 'default';
+let cart = [];
+
+function getStars(r) {
+  const full = Math.floor(r), half = r % 1 >= 0.5;
+  return '★'.repeat(full) + (half?'½':'') + '☆'.repeat(5-full-(half?1:0));
+}
+
+function getDiscount(p,o) {
+  if(!o) return '';
+  return Math.round((1-p/o)*100)+'%';
+}
+
+function getFiltered() {
+  let arr = [...PRODUCTS];
+  if(currentFilter !== 'all') arr = arr.filter(p=>p.cat===currentFilter);
+  if(currentBadge !== 'all') arr = arr.filter(p=>p.badge===currentBadge);
+  if(currentSearch) arr = arr.filter(p=>p.name.toLowerCase().includes(currentSearch.toLowerCase())||p.cat.toLowerCase().includes(currentSearch.toLowerCase()));
+  if(currentSort==='price-asc') arr.sort((a,b)=>a.price-b.price);
+  else if(currentSort==='price-desc') arr.sort((a,b)=>b.price-a.price);
+  else if(currentSort==='discount') arr.sort((a,b)=>{const da=a.orig?((a.orig-a.price)/a.orig):0,db=b.orig?((b.orig-b.price)/b.orig):0;return db-da;});
+  else if(currentSort==='rating') arr.sort((a,b)=>b.rating-a.rating);
+  return arr;
+}
+
+function render() {
+  const arr = getFiltered();
+  const grid = document.getElementById('productGrid');
+  const info = document.getElementById('resultsInfo');
+  const none = document.getElementById('noResults');
+  if(!arr.length) { grid.innerHTML=''; none.style.display='block'; info.innerHTML=''; return; }
+  none.style.display='none';
+  info.innerHTML = `Showing <strong>${arr.length}</strong> products`;
+  grid.innerHTML = arr.map(p=>{
+    const disc = getDiscount(p.price,p.orig);
+    const inCart = cart.some(c=>c.id===p.id);
+    return `<div class="product-card">
+      <div class="card-badges">
+        ${p.badge==='sale'?'<span class="badge badge-sale">SALE</span>':''}
+        ${p.badge==='new'?'<span class="badge badge-new">NEW</span>':''}
+        ${p.badge==='hot'?'<span class="badge badge-hot">🔥 HOT</span>':''}
+      </div>
+      <span class="card-emoji">${p.emoji}</span>
+      <div class="card-category">${p.cat}</div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-rating">
+        <span class="stars">${'★'.repeat(Math.floor(p.rating))}${p.rating%1?'½':''}</span>
+        <span class="review-count">(${p.reviews.toLocaleString()})</span>
+      </div>
+      <div class="card-pricing">
+        <span class="price-current">$${p.price.toLocaleString()}</span>
+        ${p.orig?`<span class="price-original">$${p.orig.toLocaleString()}</span><span class="price-discount">-${disc}</span>`:''}
+      </div>
+      <button class="add-btn ${inCart?'added':''}" onclick="addToCart(${p.id},this)">
+        ${inCart?'✓ In Cart':'Add to Cart'}
+      </button>
+    </div>`;
+  }).join('');
+}
+
+function filterCat(cat,el) {
+  currentFilter = cat;
+  document.querySelectorAll('#mainNav a').forEach(a=>a.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function filterBadge(badge,el) {
+  currentBadge = badge;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function searchProducts(q) { currentSearch=q; render(); }
+function sortProducts(v) { currentSort=v; render(); }
+
+function addToCart(id,btn) {
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  if(cart.some(c=>c.id===id)) { removeFromCart(id); return; }
+  cart.push({...p,qty:1});
+  btn.textContent='✓ In Cart'; btn.classList.add('added');
+  updateCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c=>c.id!==id);
+  updateCart(); render();
+}
+
+function updateCart() {
+  document.getElementById('cartCount').textContent = cart.length;
+  const total = cart.reduce((s,c)=>s+c.price,0);
+  document.getElementById('cartTotal').textContent = '$'+total.toLocaleString(undefined,{minimumFractionDigits:2});
+  const items = document.getElementById('cartItems');
+  if(!cart.length) { items.innerHTML='<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Your cart is empty</p></div>'; return; }
+  items.innerHTML = cart.map(c=>`
+    <div class="cart-item">
+      <div class="cart-item-emoji">${c.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${c.name}</div>
+        <div class="cart-item-price">$${c.price.toLocaleString()}</div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${c.id})">×</button>
+    </div>`).join('');
+}
+
+function toggleCart() {
+  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cartPanel').classList.toggle('open');
+}
+
+render();
+</script>
 </body>
 </html>
